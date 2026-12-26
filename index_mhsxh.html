@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8F6FB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="星有所向，花有所歸" />
+  <title>星有所向，花有所歸 · 2027 戀愛花費與輕日記</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgBase: '#F8F6FB',
+            surface: '#FFFFFF',
+            lavender: {
+              DEFAULT: '#7E6B9C',
+              soft: '#9A86B8',
+              light: '#EFE9F7',
+              pale: '#F4EEF9'
+            },
+            starlight: {
+              DEFAULT: '#C8B288',
+              soft: '#DFD0B2',
+              bg: '#FAF6EE'
+            },
+            ink: {
+              DEFAULT: '#3A3245',
+              muted: '#837891',
+              faint: '#AEA4BC'
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"Noto Serif JP"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif']
+          },
+          boxShadow: {
+            paper: '0 8px 30px -10px rgba(95, 76, 128, 0.08), 0 1px 3px rgba(95, 76, 128, 0.03)',
+            float: '0 12px 32px -6px rgba(110, 90, 145, 0.22)',
+            nav: '0 -6px 24px rgba(110, 90, 145, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #F8F6FB;
+      --border-hairline: rgba(155, 134, 185, 0.18);
+      --border-strong: rgba(155, 134, 185, 0.34);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(235, 224, 248, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(244, 236, 249, 0.78) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(246, 238, 226, 0.45) 0%, transparent 48%);
+      background-attachment: fixed;
+      color: #3A3245;
+      font-family: "Noto Serif TC", "Noto Serif JP", serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .hairline { border: 1px solid var(--border-hairline); }
+    .hairline-b { border-bottom: 1px solid var(--border-hairline); }
+    .hairline-t { border-top: 1px solid var(--border-hairline); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.55; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .star-twinkle { animation: twinkle 4.2s ease-in-out infinite; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-fade { animation: fadeIn 0.22s ease-out forwards; }
+    .animate-slide-up { animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .polaroid-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(155, 134, 185, 0.16);
+      box-shadow: 0 10px 30px -12px rgba(95, 76, 128, 0.10), 0 1px 4px rgba(95, 76, 128, 0.03);
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .field-input {
+      background: #FAF8FD;
+      border: 1px solid rgba(155, 134, 185, 0.22);
+      transition: all 0.2s ease;
+    }
+    .field-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: #9A86B8;
+      box-shadow: 0 0 0 3px rgba(154, 134, 184, 0.14);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-lavender-light selection:text-lavender">
+
+  <div id="app" class="relative mx-auto w-full max-w-[460px] min-h-dvh flex flex-col pb-28">
+
+    <div class="pointer-events-none fixed inset-0 mx-auto max-w-[460px] overflow-hidden z-0" aria-hidden="true">
+      <svg class="absolute top-6 right-5 w-5 h-5 text-starlight/60 star-twinkle" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 1.5C12.5 7.2 16.8 11.5 22.5 12C16.8 12.5 12.5 16.8 12 22.5C11.5 16.8 7.2 12.5 1.5 12C7.2 11.5 11.5 7.2 12 1.5Z"/>
+      </svg>
+      <svg class="absolute top-28 left-4 w-3 h-3 text-lavender-soft/45 star-twinkle" style="animation-delay: 1.4s" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C12.6 7.5 16.5 11.4 22 12C16.5 12.6 12.6 16.5 12 22C11.4 16.5 7.5 12.6 2 12C7.5 11.4 11.4 7.5 12 2Z"/>
+      </svg>
+      <svg class="absolute top-48 right-8 w-2.5 h-2.5 text-starlight/50 star-twinkle" style="animation-delay: 2.6s" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C12.6 7.5 16.5 11.4 22 12C16.5 12.6 12.6 16.5 12 22C11.4 16.5 7.5 12.6 2 12C7.5 11.4 11.4 7.5 12 2Z"/>
+      </svg>
+    </div>
+
+    <header class="relative z-10 px-5 pt-6 pb-3 flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-starlight shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#FAF6EE"/>
+            <path d="M18.5 5.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4z" fill="currentColor" stroke="none"/>
+          </svg>
+          <h1 class="text-[19.5px] tracking-[0.12em] font-medium text-ink truncate">星有所向，花有所歸</h1>
+          <span class="font-display italic text-[16px] text-lavender-soft tracking-wider mt-0.5 shrink-0">2027</span>
+        </div>
+        <p id="anniversary-banner" class="hidden mt-1.5 text-[11.5px] tracking-[0.08em] text-ink-muted flex items-center gap-1.5">
+          <span class="text-starlight text-[10px]">✦</span>
+          <span id="anniversary-text"></span>
+        </p>
+      </div>
+
+      <button id="open-settings-btn" type="button" aria-label="設定與備份"
+        class="p-2.5 rounded-full bg-white/80 hover:bg-white hairline text-lavender transition active:scale-95 shadow-sm shrink-0">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="relative z-10 px-5 pb-3">
+      <div class="flex items-center justify-between bg-white/75 backdrop-blur-md rounded-2xl px-2 py-1.5 hairline shadow-paper">
+        <button id="prev-month-btn" type="button" aria-label="上個月"
+          class="p-2 rounded-xl text-lavender hover:bg-lavender-pale transition active:scale-90">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <span class="text-starlight text-[10px]">✦</span>
+          <span id="current-month-label" class="font-display text-[19px] tracking-[0.16em] text-ink font-medium tabular-nums">2027 · 01</span>
+          <span class="text-starlight text-[10px]">✦</span>
+        </div>
+
+        <button id="next-month-btn" type="button" aria-label="下個月"
+          class="p-2 rounded-xl text-lavender hover:bg-lavender-pale transition active:scale-90">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <main id="view-ledger" class="relative z-10 flex-1 px-5 space-y-5">
+      <div class="bg-white rounded-3xl p-5 hairline shadow-paper">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p id="summary-label" class="text-[11.5px] tracking-[0.14em] text-ink-muted mb-1">本月心動總花費</p>
+            <div class="flex items-baseline gap-1.5">
+              <span class="font-display italic text-[18px] text-lavender-soft">$</span>
+              <span id="monthly-total" class="font-sans font-light text-[34px] leading-none tracking-tight text-ink tabular-nums">0</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end gap-2">
+            <div class="inline-flex rounded-full bg-lavender-pale p-0.5 hairline">
+              <button id="ledger-scope-month" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] bg-white text-lavender font-medium shadow-xs transition">本月</button>
+              <button id="ledger-scope-year" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] text-ink-muted transition">年度</button>
+            </div>
+            <span id="monthly-count" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-lavender-pale text-lavender text-[11px] font-sans tabular-nums">
+              0 筆紀錄
+            </span>
+          </div>
+        </div>
+
+        <div id="category-bar" class="mt-4 h-2 w-full rounded-full bg-lavender-pale/80 overflow-hidden flex gap-[1.5px]"></div>
+        <div id="category-legend" class="mt-3.5 flex flex-wrap gap-x-3.5 gap-y-2"></div>
+      </div>
+
+      <div id="yearly-breakdown-card" class="hidden bg-white rounded-3xl p-5 hairline shadow-paper space-y-2.5">
+        <div class="flex items-center justify-between">
+          <p class="text-[11.5px] tracking-[0.12em] text-ink-muted flex items-center gap-1.5">
+            <span class="text-starlight text-[10px]">✦</span>
+            <span>2027 月度分布（點擊跳回該月）</span>
+          </p>
+        </div>
+        <div id="yearly-breakdown-list" class="space-y-2"></div>
+      </div>
+
+      <div id="filter-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1"></div>
+      <div id="ledger-list" class="space-y-4 pb-6"></div>
+    </main>
+
+    <main id="view-memories" class="hidden relative z-10 flex-1 px-5 space-y-5 pb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="inline-flex rounded-full bg-white/85 p-0.5 hairline">
+          <button id="memory-scope-month" type="button" class="px-3 py-1 rounded-full text-[11px] bg-lavender text-white transition">本月</button>
+          <button id="memory-scope-year" type="button" class="px-3 py-1 rounded-full text-[11px] text-ink-muted transition">2027整年</button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="memory-order-btn" type="button"
+            class="text-[11px] font-sans px-2.5 py-1 rounded-full bg-white/80 hairline text-lavender hover:bg-white transition active:scale-95">
+            舊 → 新
+          </button>
+          <button id="toggle-memory-amount-btn" type="button"
+            class="text-[11px] font-sans px-2.5 py-1 rounded-full bg-white/80 hairline text-ink-muted hover:text-lavender transition active:scale-95">
+            隱藏金額
+          </button>
+        </div>
+      </div>
+
+      <div id="memories-list" class="space-y-6"></div>
+    </main>
+
+    <!-- Bottom Sticky Floating Navigation Bar (full pill corners) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 flex justify-center pointer-events-none px-4 pb-[max(14px,env(safe-area-inset-bottom))]">
+      <div class="pointer-events-auto w-full max-w-[390px] bg-white/90 backdrop-blur-xl rounded-full hairline shadow-nav px-4 py-2 flex items-center justify-around">
+        <button id="nav-ledger-btn" type="button"
+          class="flex-1 flex flex-col items-center gap-1 py-1.5 rounded-full transition text-lavender">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span class="text-[11px] tracking-[0.12em]">帳本</span>
+        </button>
+
+        <button id="open-add-btn" type="button" aria-label="新增紀錄"
+          class="-mt-6 w-14 h-14 rounded-full bg-gradient-to-br from-[#8D78AC] to-[#6E5A8F] text-white shadow-float flex items-center justify-center border-[3px] border-white transition active:scale-92 hover:brightness-105">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+
+        <button id="nav-memories-btn" type="button"
+          class="flex-1 flex flex-col items-center gap-1 py-1.5 rounded-full transition text-ink-faint hover:text-lavender">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="text-[11px] tracking-[0.12em]">回憶</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL: Add / Edit Entry -->
+  <div id="entry-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#2B2336]/35 backdrop-blur-[3px] animate-fade">
+    <div class="w-full max-w-[460px] max-h-[92dvh] bg-white rounded-t-[30px] sm:rounded-[30px] shadow-2xl flex flex-col overflow-hidden animate-slide-up">
+      <div class="px-6 pt-5 pb-3 flex items-center justify-between hairline-b">
+        <div class="flex items-center gap-2">
+          <span class="text-starlight text-xs">✦</span>
+          <h2 id="entry-modal-title" class="text-[17px] tracking-[0.12em] font-medium text-ink">記下新的日常</h2>
+        </div>
+        <button id="close-entry-modal-btn" type="button" class="p-2 -mr-2 text-ink-muted hover:text-ink rounded-full">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="entry-form" class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+        <input type="hidden" id="entry-id" />
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label for="entry-date" class="block text-[11.5px] tracking-[0.1em] text-ink-muted mb-1.5">日期</label>
+            <input id="entry-date" type="date" required
+              class="field-input w-full rounded-2xl px-3.5 py-2.5 text-[14px] font-sans tabular-nums text-ink" />
+          </div>
+          <div>
+            <label for="entry-amount" class="block text-[11.5px] tracking-[0.1em] text-ink-muted mb-1.5">金額 (TWD)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-display italic text-lavender-soft text-[15px]">$</span>
+              <input id="entry-amount" type="number" inputmode="numeric" min="0" step="1" placeholder="0" required
+                class="field-input w-full rounded-2xl pl-7 pr-3.5 py-2.5 text-[15px] font-sans tabular-nums text-ink" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-[11.5px] tracking-[0.1em] text-ink-muted">分類</label>
+            <button type="button" id="quick-manage-cat-btn" class="text-[11px] text-lavender hover:underline tracking-wider">
+              ＋ 管理分類
+            </button>
+          </div>
+          <div id="entry-category-picker" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <label for="entry-title" class="block text-[11.5px] tracking-[0.1em] text-ink-muted mb-1.5">標題</label>
+          <input id="entry-title" type="text" placeholder="例如：月卡續費、池袋喫茶店下午茶" required maxlength="60"
+            class="field-input w-full rounded-2xl px-4 py-2.5 text-[15px] text-ink placeholder:text-ink-faint" />
+        </div>
+
+        <div class="pt-1">
+          <button type="button" id="toggle-diary-section-btn"
+            class="w-full py-2.5 px-4 rounded-2xl border border-dashed border-lavender-soft/45 bg-lavender-pale/45 hover:bg-lavender-pale/80 text-lavender text-[13px] tracking-[0.1em] flex items-center justify-center gap-2 transition">
+            <span class="text-starlight text-[11px]">✦</span>
+            <span id="toggle-diary-label">寫下回憶與放照片</span>
+          </button>
+
+          <div id="diary-section" class="hidden mt-4 space-y-4">
+            <div>
+              <label for="entry-mood" class="block text-[11.5px] tracking-[0.1em] text-ink-muted mb-1.5">今日小註記（選填）</label>
+              <input id="entry-mood" type="text" placeholder="例如：小幸運、一起看星星、紀念日" maxlength="20"
+                class="field-input w-full rounded-2xl px-4 py-2 text-[13.5px] text-ink placeholder:text-ink-faint" />
+            </div>
+
+            <div>
+              <label for="entry-diary" class="block text-[11.5px] tracking-[0.1em] text-ink-muted mb-1.5">輕日記（選填）</label>
+              <textarea id="entry-diary" rows="4" placeholder="把今天的溫度與閃閃發光的小片段留在這裡..."
+                class="field-input w-full rounded-2xl px-4 py-3 text-[13px] leading-[1.85] text-ink placeholder:text-ink-faint resize-none"></textarea>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-[11.5px] tracking-[0.1em] text-ink-muted">回憶照片（可多選）</label>
+                <span id="photo-count-hint" class="text-[11px] font-sans text-ink-faint">0 張</span>
+              </div>
+
+              <div id="photo-preview-grid" class="grid grid-cols-3 gap-2.5 mb-2.5"></div>
+
+              <label class="cursor-pointer w-full py-3 rounded-2xl border border-dashed border-lavender-soft/45 bg-bgBase hover:bg-lavender-pale/50 flex flex-col items-center justify-center gap-1 text-ink-muted transition">
+                <svg class="w-5 h-5 text-lavender-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span class="text-[12px] tracking-[0.08em]">從相簿選擇照片</span>
+                <input id="entry-photo-input" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="px-6 py-4 hairline-t bg-white flex items-center gap-3 pb-[max(16px,env(safe-area-inset-bottom))]">
+        <button type="button" id="delete-entry-btn" class="hidden px-4 py-3 rounded-2xl bg-[#FDF2F4] text-[#B56576] text-[13px] tracking-wider hover:bg-[#F9E5E9] transition active:scale-95">
+          刪除
+        </button>
+        <button type="submit" form="entry-form" id="save-entry-btn"
+          class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-[#8D78AC] to-[#746094] text-white text-[14px] tracking-[0.14em] shadow-sm hover:brightness-105 transition active:scale-[0.98]">
+          儲存紀錄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Entry Detail View -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#2B2336]/35 backdrop-blur-[3px] animate-fade">
+    <div class="w-full max-w-[460px] max-h-[90dvh] bg-white rounded-t-[30px] sm:rounded-[30px] shadow-2xl flex flex-col overflow-hidden animate-slide-up">
+      <div class="px-6 pt-5 pb-3 flex items-center justify-between hairline-b">
+        <div class="flex items-center gap-2 text-[12px] font-sans text-ink-muted tabular-nums">
+          <span class="text-starlight">☾</span>
+          <span id="detail-date"></span>
+        </div>
+        <button id="close-detail-modal-btn" type="button" class="p-2 -mr-2 text-ink-muted hover:text-ink rounded-full">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="detail-body" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+
+      <div class="px-6 py-4 hairline-t flex items-center gap-3 pb-[max(16px,env(safe-area-inset-bottom))]">
+        <button id="detail-delete-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-[#FDF2F4] text-[#B56576] text-[13px] tracking-wider transition active:scale-95">
+          刪除
+        </button>
+        <button id="detail-edit-btn" type="button" class="flex-1 py-2.5 rounded-2xl bg-lavender text-white text-[13.5px] tracking-[0.12em] transition active:scale-[0.98]">
+          編輯紀錄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Settings, Backup & Category Manager -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#2B2336]/35 backdrop-blur-[3px] animate-fade">
+    <div class="w-full max-w-[460px] max-h-[90dvh] bg-white rounded-t-[30px] sm:rounded-[30px] shadow-2xl flex flex-col overflow-hidden animate-slide-up">
+      <div class="px-6 pt-5 pb-3 flex items-center justify-between hairline-b">
+        <div class="flex items-center gap-2">
+          <span class="text-starlight text-xs">✦</span>
+          <h2 class="text-[17px] tracking-[0.12em] font-medium text-ink">手帳設定與備份</h2>
+        </div>
+        <button id="close-settings-modal-btn" type="button" class="p-2 -mr-2 text-ink-muted hover:text-ink rounded-full">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6 pb-[max(24px,env(safe-area-inset-bottom))]">
+        <section class="space-y-2.5">
+          <h3 class="text-[13px] tracking-[0.12em] text-ink font-medium flex items-center gap-1.5">
+            <span class="text-starlight text-[10px]">☾</span> 紀念日天數顯示
+          </h3>
+          <p class="text-[11.5px] text-ink-muted leading-relaxed">設定起始日後，標題下方會輕輕顯示你們一起走過的天數。</p>
+          <div class="flex gap-2">
+            <input id="anniversary-input" type="date" class="field-input flex-1 rounded-2xl px-3.5 py-2 text-[13.5px] font-sans tabular-nums text-ink" />
+            <button id="save-anniversary-btn" type="button" class="px-4 py-2 rounded-2xl bg-lavender-pale text-lavender text-[12.5px] tracking-wider hover:bg-lavender-light transition">
+              套用
+            </button>
+            <button id="clear-anniversary-btn" type="button" class="px-3 py-2 rounded-2xl text-ink-muted text-[12px] hover:bg-bgBase transition">
+              清除
+            </button>
+          </div>
+        </section>
+
+        <hr class="border-lavender-light" />
+
+        <section class="space-y-3">
+          <h3 class="text-[13px] tracking-[0.12em] text-ink font-medium flex items-center gap-1.5">
+            <span class="text-starlight text-[10px]">✦</span> 分類標籤管理
+          </h3>
+          <div id="settings-category-list" class="space-y-2"></div>
+
+          <div class="pt-2 p-3.5 rounded-2xl bg-bgBase hairline space-y-3">
+            <input id="new-cat-name" type="text" maxlength="12" placeholder="輸入新分類名稱（例如：たび）"
+              class="field-input w-full rounded-xl px-3.5 py-2 text-[13.5px] text-ink bg-white" />
+            <div class="flex items-center justify-between gap-2">
+              <div id="new-cat-colors" class="flex items-center gap-2"></div>
+              <button id="add-cat-btn" type="button" class="px-4 py-1.5 rounded-xl bg-lavender text-white text-[12.5px] tracking-wider hover:brightness-105 transition shrink-0">
+                新增
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <hr class="border-lavender-light" />
+
+        <section class="space-y-3">
+          <h3 class="text-[13px] tracking-[0.12em] text-ink font-medium flex items-center gap-1.5">
+            <span class="text-starlight text-[10px]">✦</span> 本機資料備份
+          </h3>
+          <p class="text-[11.5px] text-ink-muted leading-relaxed">所有紀錄與照片皆安全保存在此裝置的 IndexedDB 中。建議定期匯出備份檔，以免清除快取或換手機時遺失。</p>
+          <div class="grid grid-cols-2 gap-3">
+            <button id="export-backup-btn" type="button" class="py-2.5 px-3 rounded-2xl bg-lavender-pale text-lavender text-[12.5px] tracking-wider hover:bg-lavender-light transition flex items-center justify-center gap-1.5">
+              匯出備份 (.json)
+            </button>
+            <label class="cursor-pointer py-2.5 px-3 rounded-2xl bg-white hairline text-ink text-[12.5px] tracking-wider hover:bg-bgBase transition flex items-center justify-center gap-1.5">
+              匯入還原
+              <input id="import-backup-input" type="file" accept="application/json,.json" class="hidden" />
+            </label>
+          </div>
+        </section>
+
+        <hr class="border-lavender-light" />
+
+        <section class="space-y-2.5">
+          <button id="clear-all-data-btn" type="button" class="w-full py-2.5 rounded-2xl bg-[#FDF2F4] text-[#B56576] text-[12.5px] tracking-wider hover:bg-[#F9E5E9] transition">
+            清空所有紀錄
+          </button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Fullscreen Photo Lightbox with Swipe & Arrows -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[70] bg-[#1A1523]/92 backdrop-blur-sm flex flex-col justify-between p-4 animate-fade">
+    <div class="flex items-center justify-between text-white/85 text-[13px] font-sans tabular-nums px-1 pt-2">
+      <span id="lightbox-counter">1 / 1</span>
+      <button id="close-lightbox-btn" type="button" aria-label="關閉照片"
+        class="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="lightbox-stage" class="relative flex-1 flex items-center justify-center touch-pan-y select-none">
+      <button id="lightbox-prev-btn" type="button" aria-label="上一張"
+        class="hidden absolute left-1 z-10 w-10 h-10 rounded-full bg-white/15 text-white text-xl flex items-center justify-center hover:bg-white/25 transition">‹</button>
+      <img id="lightbox-img" src="" alt="回憶照片" class="max-w-full max-h-[78dvh] rounded-2xl shadow-2xl object-contain" />
+      <button id="lightbox-next-btn" type="button" aria-label="下一張"
+        class="hidden absolute right-1 z-10 w-10 h-10 rounded-full bg-white/15 text-white text-xl flex items-center justify-center hover:bg-white/25 transition">›</button>
+    </div>
+
+    <div id="lightbox-dots" class="flex items-center justify-center gap-2 pb-3"></div>
+  </div>
+
+  <!-- MODAL: Custom Confirm Dialog -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-6 bg-[#2B2336]/40 backdrop-blur-[2px] animate-fade">
+    <div class="w-full max-w-[320px] bg-white rounded-3xl p-6 shadow-2xl text-center space-y-4 animate-slide-up">
+      <div class="text-starlight text-lg">✦</div>
+      <h3 id="confirm-title" class="text-[16px] tracking-[0.1em] font-medium text-ink"></h3>
+      <p id="confirm-desc" class="text-[12.5px] text-ink-muted leading-relaxed"></p>
+      <div class="flex gap-2.5 pt-2">
+        <button id="confirm-cancel-btn" type="button" class="flex-1 py-2.5 rounded-2xl bg-bgBase text-ink-muted text-[13px] tracking-wider">取消</button>
+        <button id="confirm-ok-btn" type="button" class="flex-1 py-2.5 rounded-2xl bg-[#B56576] text-white text-[13px] tracking-wider">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed top-6 left-1/2 -translate-x-1/2 z-[90] opacity-0 transition-all duration-300 -translate-y-2">
+    <div class="px-4 py-2 rounded-full bg-[#3A3245]/92 text-white text-[12.5px] tracking-[0.08em] shadow-lg flex items-center gap-2 backdrop-blur-md">
+      <span class="text-starlight-soft text-[10px]">✦</span>
+      <span id="toast-text"></span>
+    </div>
+  </div>
+
+  <script>
+    const DB_NAME = 'StarryLoveLedger2027';
+    const DB_VERSION = 1;
+
+    const PASTEL_PALETTE = [
+      { id: 'rose-lav', bg: '#F5EAF0', text: '#8C5B73', bar: '#C8A3B6' },
+      { id: 'periwinkle', bg: '#EBEBF7', text: '#5D6192', bar: '#9DA1CC' },
+      { id: 'lilac', bg: '#F1ECF6', text: '#775D94', bar: '#B29BC9' },
+      { id: 'champagne', bg: '#F7F1E4', text: '#8A7348', bar: '#D2BC93' },
+      { id: 'sage', bg: '#EAF2EE', text: '#577868', bar: '#9BB9AB' },
+      { id: 'peach', bg: '#F8EDE8', text: '#946552', bar: '#D4A896' }
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'cat_date', name: 'デート', colorId: 'rose-lav', isDefault: true },
+      { id: 'cat_kakin', name: 'かきん', colorId: 'periwinkle', isDefault: true },
+      { id: 'cat_goods', name: 'グッズ', colorId: 'lilac', isDefault: true },
+      { id: 'cat_kodomo', name: 'こども', colorId: 'champagne', isDefault: true }
+    ];
+
+    const WEEKDAYS_ZH = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+    function createSampleIllustrationSVG() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#EDE6F7"/>
+              <stop offset="55%" stop-color="#F6EFF9"/>
+              <stop offset="100%" stop-color="#FAF3E8"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="520" fill="url(#sky)"/>
+          <circle cx="590" cy="155" r="72" fill="#FFFFFF" opacity="0.55"/>
+          <path d="M585 105 A50 50 0 1 0 635 170 A38 38 0 1 1 585 105 Z" fill="#C8B288" opacity="0.85"/>
+          <path d="M210 120 Q212 138 230 140 Q212 142 210 160 Q208 142 190 140 Q208 138 210 120 Z" fill="#C8B288"/>
+          <path d="M350 220 Q351 230 361 231 Q351 232 350 242 Q349 232 339 231 Q349 230 350 220 Z" fill="#9A86B8" opacity="0.7"/>
+          <path d="M470 300 Q471 312 483 313 Q471 314 470 326 Q469 314 457 313 Q469 312 470 300 Z" fill="#C8B288" opacity="0.75"/>
+          <text x="400" y="388" font-family="Georgia, serif" font-size="22" letter-spacing="6" fill="#7E6B9C" text-anchor="middle" opacity="0.75">STARLIGHT &amp; YOU</text>
+          <text x="400" y="422" font-family="serif" font-size="14" letter-spacing="3" fill="#837891" text-anchor="middle" opacity="0.7">範例回憶卡片（點擊右上角或編輯即可刪除）</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+    }
+
+    const state = {
+      db: null,
+      entries: [],
+      categories: [],
+      currentYear: 2027,
+      currentMonth: 1,
+      activeView: 'ledger',
+      ledgerScope: 'month',
+      memoryScope: 'month',
+      memoryOrder: 'asc',
+      activeFilter: 'all',
+      hideMemoryAmount: false,
+      editingPhotos: [],
+      selectedCatIdForForm: 'cat_date',
+      selectedColorIdForNewCat: 'rose-lav',
+      activeDetailEntryId: null,
+      savedScrollY: 0,
+      anniversaryDate: localStorage.getItem('starry_anniversary_2027') || '',
+      lightboxPhotos: [],
+      lightboxIndex: 0,
+      touchStartX: 0
+    };
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('entries')) {
+            const store = db.createObjectStore('entries', { keyPath: 'id' });
+            store.createIndex('date', 'date', { unique: false });
+          }
+          if (!db.objectStoreNames.contains('categories')) {
+            db.createObjectStore('categories', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function idbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = state.db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbPut(storeName, value) {
+      return new Promise((resolve, reject) => {
+        const tx = state.db.transaction(storeName, 'readwrite');
+        const req = tx.objectStore(storeName).put(value);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbDelete(storeName, key) {
+      return new Promise((resolve, reject) => {
+        const tx = state.db.transaction(storeName, 'readwrite');
+        const req = tx.objectStore(storeName).delete(key);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbClear(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = state.db.transaction(storeName, 'readwrite');
+        const req = tx.objectStore(storeName).clear();
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function seedIfEmpty() {
+      const existingCats = await idbGetAll('categories');
+      if (existingCats.length === 0) {
+        for (const cat of DEFAULT_CATEGORIES) await idbPut('categories', cat);
+        state.categories = [...DEFAULT_CATEGORIES];
+      } else {
+        state.categories = existingCats;
+      }
+
+      const existingEntries = await idbGetAll('entries');
+      const seededFlag = localStorage.getItem('starry_seeded_2027');
+      if (existingEntries.length === 0 && !seededFlag) {
+        const samples = [
+          {
+            id: 'sample_date_1',
+            date: '2027-01-14',
+            amount: 860,
+            categoryId: 'cat_date',
+            title: '星光咖啡廳與晚間散步',
+            mood: '一起看星星',
+            diary: '微涼的晚上點了兩杯熱拿鐵，聊了好多對新的一年小小的期待。回家的路上抬頭剛好看到很乾淨的彎月，覺得被溫柔地照亮了。\n（這是範例紀錄，隨時可以點擊編輯或刪除喔 ✦）',
+            photos: [createSampleIllustrationSVG()],
+            createdAt: Date.now() - 2000
+          },
+          {
+            id: 'sample_kakin_1',
+            date: '2027-01-03',
+            amount: 170,
+            categoryId: 'cat_kakin',
+            title: '月卡續費',
+            mood: '',
+            diary: '',
+            photos: [],
+            createdAt: Date.now() - 1000
+          }
+        ];
+        for (const s of samples) await idbPut('entries', s);
+        localStorage.setItem('starry_seeded_2027', '1');
+        state.entries = samples;
+      } else {
+        state.entries = existingEntries;
+      }
+    }
+
+    function getColorMeta(colorId) {
+      return PASTEL_PALETTE.find(c => c.id === colorId) || PASTEL_PALETTE[0];
+    }
+
+    function getCategory(catId) {
+      return state.categories.find(c => c.id === catId) || { id: catId, name: '未分類', colorId: 'lilac' };
+    }
+
+    function getMonthKey() {
+      return `${state.currentYear}-${String(state.currentMonth).padStart(2, '0')}`;
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString('en-US');
+    }
+
+    function formatDateHeader(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const wk = WEEKDAYS_ZH[dt.getDay()];
+      return `${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')} ${wk}`;
+    }
+
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function customConfirm(title, desc) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('confirm-modal');
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-desc').textContent = desc;
+        modal.classList.remove('hidden');
+
+        const okBtn = document.getElementById('confirm-ok-btn');
+        const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+        const cleanup = (result) => {
+          modal.classList.add('hidden');
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+          resolve(result);
+        };
+
+        okBtn.onclick = () => cleanup(true);
+        cancelBtn.onclick = () => cleanup(false);
+      });
+    }
+
+    function compressImage(file, maxWidth = 1200, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderAnniversary() {
+      const banner = document.getElementById('anniversary-banner');
+      const text = document.getElementById('anniversary-text');
+      if (!state.anniversaryDate) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const start = new Date(state.anniversaryDate + 'T00:00:00');
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diffDays = Math.round((today - start) / 86400000) + 1;
+      text.textContent = diffDays >= 1 ? `一起走過的第 ${diffDays} 天` : `距離紀念日還有 ${Math.abs(diffDays) + 1} 天`;
+      banner.classList.remove('hidden');
+    }
+
+    function renderMonthHeader() {
+      document.getElementById('current-month-label').textContent =
+        state.activeView === 'ledger' && state.ledgerScope === 'year'
+          ? `${state.currentYear} 年度`
+          : `${state.currentYear} · ${String(state.currentMonth).padStart(2, '0')}`;
+    }
+
+    function getScopedEntries(scope) {
+      if (scope === 'year') {
+        return state.entries.filter(e => (e.date || '').startsWith(`${state.currentYear}-`));
+      }
+      const key = getMonthKey();
+      return state.entries.filter(e => (e.date || '').startsWith(key));
+    }
+
+    function syncScopeStyles() {
+      const mBtn = document.getElementById('ledger-scope-month');
+      const yBtn = document.getElementById('ledger-scope-year');
+      if (state.ledgerScope === 'month') {
+        mBtn.className = 'px-2.5 py-0.5 rounded-full text-[11px] bg-white text-lavender font-medium shadow-xs transition';
+        yBtn.className = 'px-2.5 py-0.5 rounded-full text-[11px] text-ink-muted transition';
+      } else {
+        yBtn.className = 'px-2.5 py-0.5 rounded-full text-[11px] bg-white text-lavender font-medium shadow-xs transition';
+        mBtn.className = 'px-2.5 py-0.5 rounded-full text-[11px] text-ink-muted transition';
+      }
+
+      const mmBtn = document.getElementById('memory-scope-month');
+      const myBtn = document.getElementById('memory-scope-year');
+      if (state.memoryScope === 'month') {
+        mmBtn.className = 'px-3 py-1 rounded-full text-[11px] bg-lavender text-white transition';
+        myBtn.className = 'px-3 py-1 rounded-full text-[11px] text-ink-muted transition';
+      } else {
+        myBtn.className = 'px-3 py-1 rounded-full text-[11px] bg-lavender text-white transition';
+        mmBtn.className = 'px-3 py-1 rounded-full text-[11px] text-ink-muted transition';
+      }
+
+      document.getElementById('memory-order-btn').textContent = state.memoryOrder === 'asc' ? '舊 → 新' : '新 → 舊';
+    }
+
+    function renderLedger() {
+      syncScopeStyles();
+      const isYear = state.ledgerScope === 'year';
+      const scopedEntries = getScopedEntries(state.ledgerScope).sort((a, b) => {
+        if (a.date !== b.date) return b.date.localeCompare(a.date);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+      const total = scopedEntries.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+
+      document.getElementById('summary-label').textContent = isYear ? `${state.currentYear} 年度總花費` : '本月心動總花費';
+      document.getElementById('monthly-total').textContent = formatMoney(total);
+      document.getElementById('monthly-count').textContent = `${scopedEntries.length} 筆紀錄`;
+
+      const barEl = document.getElementById('category-bar');
+      const legendEl = document.getElementById('category-legend');
+      barEl.innerHTML = '';
+      legendEl.innerHTML = '';
+
+      const catSums = {};
+      state.categories.forEach(c => { catSums[c.id] = 0; });
+      scopedEntries.forEach(e => {
+        catSums[e.categoryId] = (catSums[e.categoryId] || 0) + Number(e.amount || 0);
+      });
+
+      if (total > 0) {
+        Object.entries(catSums)
+          .sort((a, b) => b[1] - a[1])
+          .forEach(([catId, sum]) => {
+            const cat = getCategory(catId);
+            const color = getColorMeta(cat.colorId);
+            const pct = (sum / total) * 100;
+            if (pct > 0) {
+              const seg = document.createElement('div');
+              seg.style.width = `${pct}%`;
+              seg.style.backgroundColor = color.bar;
+              seg.className = 'h-full transition-all duration-500';
+              barEl.appendChild(seg);
+            }
+
+            const leg = document.createElement('div');
+            leg.className = 'flex items-center gap-1.5 text-[11px] text-ink-muted';
+            leg.innerHTML = `
+              <span class="w-2 h-2 rounded-full inline-block" style="background:${color.bar}"></span>
+              <span>${escapeHTML(cat.name)}</span>
+              <span class="font-sans tabular-nums text-ink-faint">$ ${formatMoney(sum)}</span>
+            `;
+            legendEl.appendChild(leg);
+          });
+      } else {
+        state.categories.forEach(cat => {
+          const color = getColorMeta(cat.colorId);
+          const leg = document.createElement('div');
+          leg.className = 'flex items-center gap-1.5 text-[11px] text-ink-muted';
+          leg.innerHTML = `
+            <span class="w-2 h-2 rounded-full inline-block" style="background:${color.bar}"></span>
+            <span>${escapeHTML(cat.name)}</span>
+            <span class="font-sans tabular-nums text-ink-faint">$ 0</span>
+          `;
+          legendEl.appendChild(leg);
+        });
+      }
+
+      const yearlyCard = document.getElementById('yearly-breakdown-card');
+      const yearlyList = document.getElementById('yearly-breakdown-list');
+      if (isYear) {
+        yearlyCard.classList.remove('hidden');
+        const monthTotals = Array.from({ length: 12 }, (_, idx) => {
+          const prefix = `${state.currentYear}-${String(idx + 1).padStart(2, '0')}`;
+          return state.entries
+            .filter(e => (e.date || '').startsWith(prefix))
+            .reduce((s, e) => s + Number(e.amount || 0), 0);
+        });
+        const maxVal = Math.max(...monthTotals, 1);
+        yearlyList.innerHTML = '';
+        monthTotals.forEach((amt, idx) => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'w-full grid grid-cols-[44px_1fr_76px] items-center gap-2.5 text-left py-1 hover:bg-bgBase/70 rounded-xl px-1 transition';
+          row.innerHTML = `
+            <span class="text-[11.5px] font-sans text-ink-muted tabular-nums">${String(idx + 1).padStart(2, '0')}月</span>
+            <div class="h-2 rounded-full bg-lavender-pale overflow-hidden">
+              <div class="h-full rounded-full bg-lavender-soft" style="width:${(amt / maxVal) * 100}%"></div>
+            </div>
+            <span class="text-[11.5px] font-sans text-ink tabular-nums text-right">$ ${formatMoney(amt)}</span>
+          `;
+          row.onclick = () => {
+            state.currentMonth = idx + 1;
+            state.ledgerScope = 'month';
+            renderAll();
+          };
+          yearlyList.appendChild(row);
+        });
+      } else {
+        yearlyCard.classList.add('hidden');
+      }
+
+      const chipsEl = document.getElementById('filter-chips');
+      chipsEl.innerHTML = '';
+      const allChip = document.createElement('button');
+      allChip.type = 'button';
+      allChip.textContent = '全部';
+      allChip.className = `shrink-0 px-3.5 py-1.5 rounded-full text-[12px] tracking-[0.08em] transition ${
+        state.activeFilter === 'all'
+          ? 'bg-lavender text-white shadow-sm'
+          : 'bg-white/80 hairline text-ink-muted hover:text-lavender'
+      }`;
+      allChip.onclick = () => { state.activeFilter = 'all'; renderLedger(); };
+      chipsEl.appendChild(allChip);
+
+      state.categories.forEach(cat => {
+        const color = getColorMeta(cat.colorId);
+        const active = state.activeFilter === cat.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat.name;
+        btn.className = `shrink-0 px-3.5 py-1.5 rounded-full text-[12px] tracking-[0.06em] transition ${
+          active ? 'shadow-sm ring-1 ring-lavender/30 font-medium' : 'bg-white/80 hairline text-ink-muted'
+        }`;
+        if (active) {
+          btn.style.backgroundColor = color.bg;
+          btn.style.color = color.text;
+        }
+        btn.onclick = () => { state.activeFilter = cat.id; renderLedger(); };
+        chipsEl.appendChild(btn);
+      });
+
+      const filtered = state.activeFilter === 'all'
+        ? scopedEntries
+        : scopedEntries.filter(e => e.categoryId === state.activeFilter);
+
+      const listEl = document.getElementById('ledger-list');
+      listEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white/70 rounded-3xl p-10 hairline text-center space-y-2">
+            <div class="text-starlight text-lg">☾</div>
+            <p class="text-[14px] tracking-[0.12em] text-ink-muted">${isYear ? '這一年還沒有星光紀錄' : '這個月還沒有星光紀錄'}</p>
+            <p class="text-[11.5px] text-ink-faint">點選下方 ＋ 記下第一筆花費或回憶吧</p>
+          </div>
+        `;
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach(e => {
+        if (!groups[e.date]) groups[e.date] = [];
+        groups[e.date].push(e);
+      });
+
+      Object.keys(groups).sort((a, b) => b.localeCompare(a)).forEach(dateStr => {
+        const dayEntries = groups[dateStr];
+        const daySum = dayEntries.reduce((s, e) => s + Number(e.amount || 0), 0);
+
+        const groupEl = document.createElement('div');
+        groupEl.className = 'space-y-2';
+        groupEl.innerHTML = `
+          <div class="flex items-center justify-between px-1.5">
+            <span class="text-[12px] font-sans tracking-[0.06em] text-ink-muted tabular-nums">${isYear ? dateStr.replace(/-/g, '.') : formatDateHeader(dateStr)}</span>
+            <span class="text-[11.5px] font-sans text-ink-faint tabular-nums">$ ${formatMoney(daySum)}</span>
+          </div>
+        `;
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl hairline shadow-paper divide-y divide-lavender-light/70 overflow-hidden';
+
+        dayEntries.forEach(entry => {
+          const cat = getCategory(entry.categoryId);
+          const color = getColorMeta(cat.colorId);
+          const hasDiary = Boolean((entry.diary || '').trim());
+          const hasPhotos = Array.isArray(entry.photos) && entry.photos.length > 0;
+
+          const row = document.createElement('div');
+          row.setAttribute('role', 'button');
+          row.tabIndex = 0;
+          row.className = 'w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-bgBase/70 active:bg-lavender-pale/40 transition';
+          row.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] tracking-[0.04em]"
+                style="background:${color.bg}; color:${color.text};">
+                ${escapeHTML(cat.name)}
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[13px] text-ink truncate">${escapeHTML(entry.title)}</span>
+                  ${hasDiary ? '<span class="text-starlight text-[10px] shrink-0" title="含日記">✦</span>' : ''}
+                  ${hasPhotos ? `<span class="text-lavender-soft shrink-0" title="含照片">
+                    <svg class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  </span>` : ''}
+                </div>
+                ${entry.mood ? `<p class="text-[10.5px] text-ink-faint mt-0.5 truncate">${escapeHTML(entry.mood)}</p>` : ''}
+              </div>
+            </div>
+            <span class="shrink-0 font-sans text-[13.5px] text-ink tabular-nums">$ ${formatMoney(entry.amount)}</span>
+          `;
+          row.onclick = () => openDetailModal(entry.id);
+          row.onkeydown = (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openDetailModal(entry.id);
+            }
+          };
+          card.appendChild(row);
+        });
+
+        groupEl.appendChild(card);
+        listEl.appendChild(groupEl);
+      });
+    }
+
+    function renderMemories() {
+      syncScopeStyles();
+      const isYear = state.memoryScope === 'year';
+      const scopedEntries = getScopedEntries(state.memoryScope)
+        .filter(e => Boolean((e.diary || '').trim()) || (Array.isArray(e.photos) && e.photos.length > 0))
+        .sort((a, b) => {
+          const cmp = (a.date || '').localeCompare(b.date || '');
+          if (cmp !== 0) return state.memoryOrder === 'asc' ? cmp : -cmp;
+          return state.memoryOrder === 'asc' ? (a.createdAt || 0) - (b.createdAt || 0) : (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+      const listEl = document.getElementById('memories-list');
+      listEl.innerHTML = '';
+
+      document.getElementById('toggle-memory-amount-btn').textContent = state.hideMemoryAmount ? '顯示金額' : '隱藏金額';
+
+      if (scopedEntries.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white/75 rounded-3xl p-10 hairline text-center space-y-2.5">
+            <div class="text-starlight text-xl">✦</div>
+            <p class="text-[14.5px] tracking-[0.12em] text-ink-muted">${isYear ? '這一年還沒有收藏到回憶' : '還沒有收藏到這個月的回憶'}</p>
+            <p class="text-[11.5px] text-ink-faint leading-relaxed">純記帳的項目不會出現在這裡<br/>想留念的日子，打開「寫下回憶與放照片」吧</p>
+          </div>
+        `;
+        return;
+      }
+
+      let lastYM = '';
+      scopedEntries.forEach(entry => {
+        const ym = (entry.date || '').slice(0, 7);
+        if (isYear && ym && ym !== lastYM) {
+          lastYM = ym;
+          const div = document.createElement('div');
+          div.className = 'flex items-center gap-3 pt-1';
+          div.innerHTML = `
+            <span class="h-px flex-1 bg-lavender-soft/30"></span>
+            <span class="font-display text-[14px] tracking-[0.18em] text-lavender-soft">${ym.replace('-', ' · ')}</span>
+            <span class="h-px flex-1 bg-lavender-soft/30"></span>
+          `;
+          listEl.appendChild(div);
+        }
+
+        const cat = getCategory(entry.categoryId);
+        const color = getColorMeta(cat.colorId);
+        const photos = Array.isArray(entry.photos) ? entry.photos : [];
+        const dateDot = entry.date.replace(/-/g, '.');
+
+        const card = document.createElement('article');
+        card.className = 'polaroid-card rounded-[26px] p-4 sm:p-5 space-y-3.5 transition';
+
+        let galleryHTML = '';
+        if (photos.length === 1) {
+          galleryHTML = `
+            <div class="rounded-2xl overflow-hidden bg-bgBase">
+              <img src="${photos[0]}" data-photo-idx="0" alt="${escapeHTML(entry.title)}"
+                class="w-full max-h-[300px] object-cover cursor-zoom-in transition hover:scale-[1.01]" />
+            </div>`;
+        } else if (photos.length === 2) {
+          galleryHTML = `
+            <div class="grid grid-cols-2 gap-1.5 rounded-2xl overflow-hidden">
+              ${photos.map((p, idx) => `
+                <img src="${p}" data-photo-idx="${idx}" alt="${escapeHTML(entry.title)}"
+                  class="w-full aspect-square object-cover cursor-zoom-in bg-bgBase" />
+              `).join('')}
+            </div>`;
+        } else if (photos.length >= 3) {
+          galleryHTML = `
+            <div class="grid grid-cols-3 gap-1.5 rounded-2xl overflow-hidden">
+              ${photos.map((p, idx) => `
+                <img src="${p}" data-photo-idx="${idx}" alt="${escapeHTML(entry.title)}"
+                  class="w-full aspect-square object-cover cursor-zoom-in bg-bgBase" />
+              `).join('')}
+            </div>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-display text-[15px] tracking-[0.1em] text-ink-muted tabular-nums">${dateDot}</span>
+              <span class="text-starlight text-[11px]">☾</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10.5px]"
+                style="background:${color.bg}; color:${color.text};">
+                ${escapeHTML(cat.name)}
+              </span>
+            </div>
+            ${state.hideMemoryAmount ? '' : `<span class="font-sans text-[12px] text-ink-faint tabular-nums">$ ${formatMoney(entry.amount)}</span>`}
+          </div>
+
+          ${galleryHTML}
+
+          <div class="pt-0.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[14.5px] tracking-[0.05em] font-medium text-ink">${escapeHTML(entry.title)}</h3>
+              <button type="button" data-edit-id="${entry.id}" class="text-[11px] text-lavender-soft hover:text-lavender px-2 py-1 rounded-full">編輯</button>
+            </div>
+            ${entry.mood ? `<p class="text-[11px] text-starlight tracking-[0.08em]">✦ ${escapeHTML(entry.mood)}</p>` : ''}
+            ${entry.diary ? `<p class="text-[12.5px] leading-[1.85] text-ink/90 whitespace-pre-wrap">${escapeHTML(entry.diary)}</p>` : ''}
+          </div>
+        `;
+
+        card.querySelectorAll('img[data-photo-idx]').forEach(img => {
+          img.onclick = () => openLightbox(photos, Number(img.dataset.photoIdx));
+        });
+        card.querySelector('[data-edit-id]').onclick = () => openEditModal(entry.id);
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderAnniversary();
+      renderMonthHeader();
+      renderLedger();
+      renderMemories();
+    }
+
+    function switchView(view) {
+      state.activeView = view;
+      const ledgerView = document.getElementById('view-ledger');
+      const memoriesView = document.getElementById('view-memories');
+      const navLedger = document.getElementById('nav-ledger-btn');
+      const navMemories = document.getElementById('nav-memories-btn');
+
+      if (view === 'ledger') {
+        ledgerView.classList.remove('hidden');
+        memoriesView.classList.add('hidden');
+        navLedger.classList.replace('text-ink-faint', 'text-lavender');
+        navMemories.classList.replace('text-lavender', 'text-ink-faint');
+      } else {
+        ledgerView.classList.add('hidden');
+        memoriesView.classList.remove('hidden');
+        navMemories.classList.replace('text-ink-faint', 'text-lavender');
+        navLedger.classList.replace('text-lavender', 'text-ink-faint');
+      }
+      renderMonthHeader();
+    }
+
+    function renderEntryCategoryPicker() {
+      const container = document.getElementById('entry-category-picker');
+      container.innerHTML = '';
+      state.categories.forEach(cat => {
+        const color = getColorMeta(cat.colorId);
+        const selected = state.selectedCatIdForForm === cat.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat.name;
+        btn.className = `px-3.5 py-1.5 rounded-full text-[13px] tracking-[0.04em] transition ${
+          selected ? 'ring-2 ring-offset-1 ring-lavender/50 font-medium scale-[1.03]' : 'opacity-75 hover:opacity-100'
+        }`;
+        btn.style.backgroundColor = color.bg;
+        btn.style.color = color.text;
+        btn.onclick = () => { state.selectedCatIdForForm = cat.id; renderEntryCategoryPicker(); };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderPhotoPreviews() {
+      const grid = document.getElementById('photo-preview-grid');
+      const hint = document.getElementById('photo-count-hint');
+      grid.innerHTML = '';
+      hint.textContent = `${state.editingPhotos.length} 張`;
+
+      state.editingPhotos.forEach((dataUrl, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'relative aspect-square rounded-2xl overflow-hidden bg-bgBase hairline';
+        wrap.innerHTML = `
+          <img src="${dataUrl}" class="w-full h-full object-cover" />
+          <button type="button" aria-label="移除照片"
+            class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-[#3A3245]/75 text-white text-[13px] flex items-center justify-center">×</button>
+        `;
+        wrap.querySelector('button').onclick = () => {
+          state.editingPhotos.splice(idx, 1);
+          renderPhotoPreviews();
+        };
+        grid.appendChild(wrap);
+      });
+    }
+
+    function setDiarySectionOpen(isOpen) {
+      const section = document.getElementById('diary-section');
+      const label = document.getElementById('toggle-diary-label');
+      if (isOpen) {
+        section.classList.remove('hidden');
+        label.textContent = '收合回憶與照片區塊';
+      } else {
+        section.classList.add('hidden');
+        label.textContent = '寫下回憶與放照片';
+      }
+    }
+
+    function openAddModal() {
+      document.getElementById('entry-modal-title').textContent = '記下新的日常';
+      document.getElementById('entry-id').value = '';
+      document.getElementById('entry-date').value = getTodayISO();
+      document.getElementById('entry-amount').value = '';
+      document.getElementById('entry-title').value = '';
+      document.getElementById('entry-mood').value = '';
+      document.getElementById('entry-diary').value = '';
+      state.editingPhotos = [];
+      state.selectedCatIdForForm = state.categories[0]?.id || 'cat_date';
+      document.getElementById('delete-entry-btn').classList.add('hidden');
+
+      renderEntryCategoryPicker();
+      renderPhotoPreviews();
+      setDiarySectionOpen(false);
+      document.getElementById('entry-modal').classList.remove('hidden');
+    }
+
+    function openEditModal(entryId) {
+      const entry = state.entries.find(e => e.id === entryId);
+      if (!entry) return;
+      document.getElementById('detail-modal').classList.add('hidden');
+      document.getElementById('entry-modal-title').textContent = '編輯紀錄';
+      document.getElementById('entry-id').value = entry.id;
+      document.getElementById('entry-date').value = entry.date;
+      document.getElementById('entry-amount').value = entry.amount;
+      document.getElementById('entry-title').value = entry.title;
+      document.getElementById('entry-mood').value = entry.mood || '';
+      document.getElementById('entry-diary').value = entry.diary || '';
+      state.editingPhotos = Array.isArray(entry.photos) ? [...entry.photos] : [];
+      state.selectedCatIdForForm = entry.categoryId;
+      document.getElementById('delete-entry-btn').classList.remove('hidden');
+
+      renderEntryCategoryPicker();
+      renderPhotoPreviews();
+      const shouldOpenDiary = Boolean((entry.diary || '').trim() || (entry.mood || '').trim() || state.editingPhotos.length > 0);
+      setDiarySectionOpen(shouldOpenDiary);
+      document.getElementById('entry-modal').classList.remove('hidden');
+    }
+
+    async function handleSaveEntry(e) {
+      e.preventDefault();
+      const id = document.getElementById('entry-id').value || ('entry_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+      const date = document.getElementById('entry-date').value;
+      const amount = Number(document.getElementById('entry-amount').value || 0);
+      const title = document.getElementById('entry-title').value.trim();
+      const mood = document.getElementById('entry-mood').value.trim();
+      const diary = document.getElementById('entry-diary').value.trim();
+      if (!date || !title) return;
+
+      const existing = state.entries.find(item => item.id === id);
+      const record = {
+        id,
+        date,
+        amount,
+        categoryId: state.selectedCatIdForForm,
+        title,
+        mood,
+        diary,
+        photos: [...state.editingPhotos],
+        createdAt: existing?.createdAt || Date.now()
+      };
+
+      await idbPut('entries', record);
+      state.entries = await idbGetAll('entries');
+
+      const [y, m] = date.split('-').map(Number);
+      state.currentYear = y;
+      state.currentMonth = m;
+
+      document.getElementById('entry-modal').classList.add('hidden');
+      renderAll();
+      showToast(existing ? '已更新這筆紀錄' : '已收藏進星月日誌');
+    }
+
+    async function handleDeleteEntry(id) {
+      const ok = await customConfirm('確定要刪除這筆紀錄嗎？', '刪除後就無法復原囉（若只是想保留帳本紀錄，可以編輯清空日記）。');
+      if (!ok) return;
+      await idbDelete('entries', id);
+      state.entries = await idbGetAll('entries');
+      document.getElementById('entry-modal').classList.add('hidden');
+      closeDetailModal();
+      renderAll();
+      showToast('已刪除紀錄');
+    }
+
+    function openDetailModal(entryId) {
+      const entry = state.entries.find(e => e.id === entryId);
+      if (!entry) return;
+      state.savedScrollY = window.scrollY || window.pageYOffset || 0;
+      state.activeDetailEntryId = entryId;
+      const cat = getCategory(entry.categoryId);
+      const color = getColorMeta(cat.colorId);
+      const photos = Array.isArray(entry.photos) ? entry.photos : [];
+
+      document.getElementById('detail-date').textContent = `${entry.date.replace(/-/g, '.')} · ${WEEKDAYS_ZH[new Date(entry.date + 'T00:00:00').getDay()]}`;
+
+      const body = document.getElementById('detail-body');
+      body.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-2 min-w-0">
+            <span class="inline-block px-3 py-1 rounded-full text-[11.5px]" style="background:${color.bg}; color:${color.text};">
+              ${escapeHTML(cat.name)}
+            </span>
+            <h3 class="text-[16px] font-medium tracking-[0.04em] text-ink leading-snug">${escapeHTML(entry.title)}</h3>
+          </div>
+          <div class="font-sans text-[19px] font-light text-ink tabular-nums pt-6 shrink-0">$ ${formatMoney(entry.amount)}</div>
+        </div>
+        ${entry.mood ? `<p class="text-[11.5px] text-starlight tracking-[0.08em]">✦ ${escapeHTML(entry.mood)}</p>` : ''}
+        ${photos.length > 0 ? `
+          <div class="${photos.length === 1 ? '' : 'grid grid-cols-2 gap-2'}">
+            ${photos.map((p, idx) => `<img src="${p}" data-photo-idx="${idx}" class="w-full rounded-2xl object-cover cursor-zoom-in ${photos.length === 1 ? 'max-h-[300px]' : 'aspect-square'}" />`).join('')}
+          </div>
+        ` : ''}
+        ${entry.diary ? `
+          <div class="p-4 rounded-2xl bg-bgBase hairline">
+            <p class="text-[13px] leading-[1.85] text-ink whitespace-pre-wrap">${escapeHTML(entry.diary)}</p>
+          </div>
+        ` : '<p class="text-[12.5px] text-ink-faint italic pt-1">純記帳紀錄（點擊「編輯紀錄」可補寫日記與照片）</p>'}
+      `;
+
+      body.querySelectorAll('img[data-photo-idx]').forEach(img => {
+        img.onclick = () => openLightbox(photos, Number(img.dataset.photoIdx));
+      });
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+      requestAnimationFrame(() => window.scrollTo(0, state.savedScrollY));
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      requestAnimationFrame(() => window.scrollTo(0, state.savedScrollY));
+    }
+
+    function openLightbox(photos, idx = 0) {
+      if (!Array.isArray(photos) || photos.length === 0) return;
+      state.lightboxPhotos = photos;
+      state.lightboxIndex = Math.max(0, Math.min(idx, photos.length - 1));
+      updateLightbox();
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function updateLightbox() {
+      const total = state.lightboxPhotos.length;
+      document.getElementById('lightbox-img').src = state.lightboxPhotos[state.lightboxIndex];
+      document.getElementById('lightbox-counter').textContent = `${state.lightboxIndex + 1} / ${total}`;
+
+      const prevBtn = document.getElementById('lightbox-prev-btn');
+      const nextBtn = document.getElementById('lightbox-next-btn');
+      prevBtn.classList.toggle('hidden', total <= 1);
+      nextBtn.classList.toggle('hidden', total <= 1);
+
+      document.getElementById('lightbox-dots').innerHTML = total > 1
+        ? state.lightboxPhotos.map((_, i) => `<span class="w-2 h-2 rounded-full transition ${i === state.lightboxIndex ? 'bg-white scale-110' : 'bg-white/35'}"></span>`).join('')
+        : '';
+    }
+
+    function stepLightbox(delta) {
+      const total = state.lightboxPhotos.length;
+      if (total <= 1) return;
+      state.lightboxIndex = (state.lightboxIndex + delta + total) % total;
+      updateLightbox();
+    }
+
+    function renderSettingsCategories() {
+      const list = document.getElementById('settings-category-list');
+      list.innerHTML = '';
+      state.categories.forEach(cat => {
+        const color = getColorMeta(cat.colorId);
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between px-3 py-2 rounded-2xl bg-bgBase/70 hairline';
+        row.innerHTML = `
+          <span class="px-3 py-1 rounded-full text-[12.5px]" style="background:${color.bg}; color:${color.text};">
+            ${escapeHTML(cat.name)}
+          </span>
+          <button type="button" class="text-[11.5px] text-ink-faint hover:text-[#B56576] px-2 py-1 transition">刪除</button>
+        `;
+        row.querySelector('button').onclick = async () => {
+          if (state.categories.length <= 1) { showToast('至少需保留一個分類喔'); return; }
+          const ok = await customConfirm(`刪除「${cat.name}」分類？`, '舊有使用此分類的紀錄仍會保留，只會顯示為未分類。');
+          if (!ok) return;
+          await idbDelete('categories', cat.id);
+          state.categories = await idbGetAll('categories');
+          if (state.activeFilter === cat.id) state.activeFilter = 'all';
+          renderSettingsCategories();
+          renderEntryCategoryPicker();
+          renderAll();
+          showToast('已刪除分類');
+        };
+        list.appendChild(row);
+      });
+
+      const colorPicker = document.getElementById('new-cat-colors');
+      colorPicker.innerHTML = '';
+      PASTEL_PALETTE.forEach(p => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `w-6 h-6 rounded-full transition ${
+          state.selectedColorIdForNewCat === p.id ? 'ring-2 ring-offset-2 ring-lavender' : 'opacity-80'
+        }`;
+        dot.style.backgroundColor = p.bar;
+        dot.onclick = () => { state.selectedColorIdForNewCat = p.id; renderSettingsCategories(); };
+        colorPicker.appendChild(dot);
+      });
+    }
+
+    function openSettingsModal() {
+      document.getElementById('anniversary-input').value = state.anniversaryDate;
+      renderSettingsCategories();
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    async function handleExportBackup() {
+      const payload = {
+        app: 'StarryLoveLedger2027',
+        exportedAt: new Date().toISOString(),
+        anniversaryDate: state.anniversaryDate,
+        categories: state.categories,
+        entries: state.entries
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `星有所向_備份_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('已匯出備份檔 (.json)');
+    }
+
+    async function handleImportBackup(file) {
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!Array.isArray(data.entries) || !Array.isArray(data.categories)) {
+          showToast('備份檔格式不正確');
+          return;
+        }
+        const ok = await customConfirm('匯入並還原備份？', `將還原 ${data.entries.length} 筆紀錄與 ${data.categories.length} 個分類（會覆蓋目前裝置資料）。`);
+        if (!ok) return;
+
+        await idbClear('entries');
+        await idbClear('categories');
+        for (const cat of data.categories) await idbPut('categories', cat);
+        for (const entry of data.entries) await idbPut('entries', entry);
+        if (data.anniversaryDate) {
+          state.anniversaryDate = data.anniversaryDate;
+          localStorage.setItem('starry_anniversary_2027', data.anniversaryDate);
+        }
+        state.categories = await idbGetAll('categories');
+        state.entries = await idbGetAll('entries');
+        document.getElementById('settings-modal').classList.add('hidden');
+        renderAll();
+        showToast('備份已成功還原');
+      } catch (err) {
+        console.error(err);
+        showToast('讀取備份檔失敗');
+      }
+    }
+
+    function bindEvents() {
+      document.getElementById('nav-ledger-btn').onclick = () => switchView('ledger');
+      document.getElementById('nav-memories-btn').onclick = () => switchView('memories');
+      document.getElementById('open-add-btn').onclick = openAddModal;
+
+      document.getElementById('prev-month-btn').onclick = () => {
+        if (state.ledgerScope === 'year') { state.ledgerScope = 'month'; }
+        if (state.currentMonth === 1) { state.currentMonth = 12; state.currentYear -= 1; }
+        else { state.currentMonth -= 1; }
+        renderAll();
+      };
+      document.getElementById('next-month-btn').onclick = () => {
+        if (state.ledgerScope === 'year') { state.ledgerScope = 'month'; }
+        if (state.currentMonth === 12) { state.currentMonth = 1; state.currentYear += 1; }
+        else { state.currentMonth += 1; }
+        renderAll();
+      };
+
+      document.getElementById('ledger-scope-month').onclick = () => { state.ledgerScope = 'month'; renderMonthHeader(); renderLedger(); };
+      document.getElementById('ledger-scope-year').onclick = () => { state.ledgerScope = 'year'; renderMonthHeader(); renderLedger(); };
+
+      document.getElementById('memory-scope-month').onclick = () => { state.memoryScope = 'month'; renderMemories(); };
+      document.getElementById('memory-scope-year').onclick = () => { state.memoryScope = 'year'; renderMemories(); };
+      document.getElementById('memory-order-btn').onclick = () => {
+        state.memoryOrder = state.memoryOrder === 'asc' ? 'desc' : 'asc';
+        renderMemories();
+      };
+
+      document.getElementById('toggle-memory-amount-btn').onclick = () => {
+        state.hideMemoryAmount = !state.hideMemoryAmount;
+        renderMemories();
+      };
+
+      document.getElementById('close-entry-modal-btn').onclick = () => document.getElementById('entry-modal').classList.add('hidden');
+      document.getElementById('entry-form').onsubmit = handleSaveEntry;
+      document.getElementById('delete-entry-btn').onclick = () => {
+        const id = document.getElementById('entry-id').value;
+        if (id) handleDeleteEntry(id);
+      };
+      document.getElementById('toggle-diary-section-btn').onclick = () => {
+        setDiarySectionOpen(document.getElementById('diary-section').classList.contains('hidden'));
+      };
+      document.getElementById('quick-manage-cat-btn').onclick = openSettingsModal;
+
+      document.getElementById('entry-photo-input').onchange = async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        showToast('正在壓縮並載入照片...');
+        try {
+          for (const f of files) state.editingPhotos.push(await compressImage(f, 1200, 0.78));
+          renderPhotoPreviews();
+          showToast(`已加入 ${files.length} 張照片`);
+        } catch (err) {
+          console.error(err);
+          showToast('照片處理失敗，請再試一次');
+        }
+        e.target.value = '';
+      };
+
+      document.getElementById('close-detail-modal-btn').onclick = closeDetailModal;
+      document.getElementById('detail-modal').onclick = (e) => {
+        if (e.target.id === 'detail-modal') closeDetailModal();
+      };
+      document.getElementById('detail-edit-btn').onclick = () => { if (state.activeDetailEntryId) openEditModal(state.activeDetailEntryId); };
+      document.getElementById('detail-delete-btn').onclick = () => { if (state.activeDetailEntryId) handleDeleteEntry(state.activeDetailEntryId); };
+
+      document.getElementById('open-settings-btn').onclick = openSettingsModal;
+      document.getElementById('close-settings-modal-btn').onclick = () => document.getElementById('settings-modal').classList.add('hidden');
+
+      document.getElementById('save-anniversary-btn').onclick = () => {
+        const val = document.getElementById('anniversary-input').value;
+        state.anniversaryDate = val;
+        if (val) localStorage.setItem('starry_anniversary_2027', val);
+        else localStorage.removeItem('starry_anniversary_2027');
+        renderAnniversary();
+        showToast('已更新紀念日設定');
+      };
+      document.getElementById('clear-anniversary-btn').onclick = () => {
+        state.anniversaryDate = '';
+        document.getElementById('anniversary-input').value = '';
+        localStorage.removeItem('starry_anniversary_2027');
+        renderAnniversary();
+        showToast('已清除紀念日顯示');
+      };
+
+      document.getElementById('add-cat-btn').onclick = async () => {
+        const name = document.getElementById('new-cat-name').value.trim();
+        if (!name) { showToast('請輸入分類名稱'); return; }
+        const newCat = { id: 'cat_' + Date.now(), name, colorId: state.selectedColorIdForNewCat, isDefault: false };
+        await idbPut('categories', newCat);
+        state.categories = await idbGetAll('categories');
+        document.getElementById('new-cat-name').value = '';
+        renderSettingsCategories();
+        renderEntryCategoryPicker();
+        renderAll();
+        showToast(`已新增分類「${name}」`);
+      };
+
+      document.getElementById('export-backup-btn').onclick = handleExportBackup;
+      document.getElementById('import-backup-input').onchange = (e) => {
+        handleImportBackup(e.target.files?.[0]);
+        e.target.value = '';
+      };
+
+      document.getElementById('clear-all-data-btn').onclick = async () => {
+        const ok = await customConfirm('確定要清空所有紀錄嗎？', '這會清除本機的所有帳本與回憶照片，建議先匯出備份。');
+        if (!ok) return;
+        await idbClear('entries');
+        state.entries = [];
+        document.getElementById('settings-modal').classList.add('hidden');
+        renderAll();
+        showToast('已清空所有紀錄');
+      };
+
+      document.getElementById('close-lightbox-btn').onclick = () => document.getElementById('lightbox-modal').classList.add('hidden');
+      document.getElementById('lightbox-prev-btn').onclick = () => stepLightbox(-1);
+      document.getElementById('lightbox-next-btn').onclick = () => stepLightbox(1);
+
+      const lbStage = document.getElementById('lightbox-stage');
+      lbStage.addEventListener('touchstart', (e) => {
+        state.touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      lbStage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - state.touchStartX;
+        if (Math.abs(dx) > 42) stepLightbox(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      document.addEventListener('keydown', (e) => {
+        if (document.getElementById('lightbox-modal').classList.contains('hidden')) return;
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'Escape') document.getElementById('lightbox-modal').classList.add('hidden');
+      });
+    }
+
+    window.onload = async function () {
+      try {
+        state.db = await openDatabase();
+        await seedIfEmpty();
+        bindEvents();
+        renderAll();
+      } catch (err) {
+        console.error('Initialization failed:', err);
+        showToast('資料庫初始化失敗，請重新整理');
+      }
+    };
+  </script>
+</body>
+</html>
