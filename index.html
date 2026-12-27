@@ -854,7 +854,7 @@
       });
       const total = scopedEntries.reduce((sum, e) => sum + Number(e.amount || 0), 0);
 
-      document.getElementById('summary-label').textContent = isYear ? `${state.currentYear} 年度總花費` : '本月心動總花費';
+      document.getElementById('summary-label').textContent = isYear ? `${state.currentYear} 年度總花費` : '本月心動指數';
       document.getElementById('monthly-total').textContent = formatMoney(total);
       document.getElementById('monthly-count').textContent = `${scopedEntries.length} 筆紀錄`;
 
